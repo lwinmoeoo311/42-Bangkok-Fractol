@@ -12,14 +12,30 @@
 
 #include "fractol.h"
 
+// static uint32_t	get_color(int iter, int max)
+// {
+// 	uint8_t	c;
+// 
+// 	if (iter == max)
+// 		return (0x000000FF);
+// 	c = (uint8_t)(255 * iter / max);
+// 	return (c << 24 | c << 16 | c << 8 | 255);
+// }
+
 static uint32_t	get_color(int iter, int max)
 {
-	uint8_t	c;
+	double	t;
+	uint8_t	r;
+	uint8_t	g;
+	uint8_t	b;
 
 	if (iter == max)
 		return (0x000000FF);
-	c = (uint8_t)(255 * iter / max);
-	return (c << 24 | c << 16 | c << 8 | 255);
+	t = (double)iter / max;
+	r = (uint8_t)(9 * (1 - t) * t * t * t * 255);
+	g = (uint8_t)(15 * (1 - t) * (1 - t) * t * t * 255);
+	b = (uint8_t)(8.5 * (1 - t) * (1 - t) * (1 - t) * t * 255);
+	return (r << 24 | g << 16 | b << 8 | 255);
 }
 
 void	draw_fractal(t_fractal *f)
